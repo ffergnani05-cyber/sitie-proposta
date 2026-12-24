@@ -5,14 +5,14 @@ const mem=(k,v)=>{try{if(v===undefined)return JSON.parse(sessionStorage.getItem(
 
 // ---- ricerca unica: si apre con la lente, / oppure Cmd+K. L'indice si scarica alla prima apertura
 const D=$('#cerca'),I=$('#cerca-q'),E=$('#cerca-esiti');let chiesto=null;
-const carica=()=>chiesto||(chiesto=new Promise((ok,no)=>{const s=el('script');s.src=R+'js/indice.js';s.onload=ok;s.onerror=()=>{chiesto=null;no()};document.head.append(s)}).then(()=>INDICE.forEach(x=>{x.n=norma(x.t);x.w=norma([x.t,x.s,x.g==='Progetti'?'':x.g,x.k||''].join(' '))})));
+const carica=()=>chiesto||(chiesto=new Promise((ok,no)=>{const s=el('script');s.src=R+'js/indice.js';s.onload=ok;s.onerror=()=>{chiesto=null;no()};document.head.append(s)}).then(()=>INDICE.forEach(x=>{x.n=norma(x.t);x.w=norma([x.t,x.s,x.g==='Cantieri'?'':x.g,x.k||''].join(' '))})));
 const PRONTI=[['Costruisci la tua idea in 3D','Scegli l’impianto e guardalo crescere','impianti.html#idea'],['Configura una passerella','Misure, materiale, quantità','portacavi.html#portacavi'],['Gira il mappamondo','I lavori, paese per paese','progetti.html'],['Prepara un dossier referenze','Scegli i lavori e stampalo','dossier.html'],['Lavori in corso','I cantieri aperti adesso','progetti.html#tipo=corso'],['Presentazione guidata','Il sito in otto tappe','index.html#incontro']];
 const riga=(t,s,u,f)=>{const a=el('a');a.href=/^https?:/.test(u)?u:R+u;if(/\.pdf$/.test(u)){a.target='_blank';a.rel='noopener'}if(f){const i=el('img');i.src=R+f;i.alt='';i.loading='lazy';a.append(i)}const d=el('span');d.append(el('b','',t),el('small','',s));a.append(d);return a};
 function cerca(){const q=parole(I.value);
  if(!q.length||!window.INDICE){E.replaceChildren(el('h2','fermo-h','Da qui puoi partire'),...PRONTI.map(p=>riga(...p)));$('#cerca-n').textContent='';return}
  const punti=x=>{if(!trova(x.w,q))return 0;let p=0;for(const w of q)p+=x.n.startsWith(' '+w)?6:x.n.includes(' '+w)?4:x.n.includes(w)?2:1;return p+(x.p||0)};
  const T=INDICE.map(x=>[punti(x),x]).filter(x=>x[0]).sort((a,b)=>b[0]-a[0]),M=new Map();for(const[,x]of T){if(!M.has(x.g))M.set(x.g,[]);M.get(x.g).push(x)}
- E.replaceChildren(...[...M].flatMap(([g,l])=>[el('h2','fermo-h',`${g} (${l.length})`),...l.slice(0,6).map(x=>riga(x.t,x.s,x.u,x.f)),...(g==='Progetti'&&l.length>6?[riga(`Vedi tutti i ${l.length} lavori`,'Nell’archivio, già filtrati','progetti.html#q='+encodeURIComponent(I.value.trim()))]:[])]));
+ E.replaceChildren(...[...M].flatMap(([g,l])=>[el('h2','fermo-h',`${g} (${l.length})`),...l.slice(0,6).map(x=>riga(x.t,x.s,x.u,x.f)),...(g==='Cantieri'&&l.length>6?[riga(`Vedi tutti i ${l.length} lavori`,'Nell’archivio, già filtrati','progetti.html#q='+encodeURIComponent(I.value.trim()))]:[])]));
  $('#cerca-n').textContent=T.length===1?'1 risultato':T.length?T.length+' risultati':'Nessun risultato. Prova con un cliente, un luogo o un prodotto.';E.scrollTop=0}
 const apri=()=>{if(D.open)return;D.showModal();I.select();cerca();carica().then(cerca,()=>{$('#cerca-n').textContent='Ricerca non disponibile: ricarica la pagina.'})};
 $$('[data-cerca]').forEach(b=>b.onclick=apri);I.oninput=cerca;$('#cerca-x').onclick=()=>D.close();

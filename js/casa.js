@@ -61,7 +61,7 @@ const A=$('#r-arco');if(A){
 }
 
 // ==== indice laterale
-const SEZ=[['#inizio','Inizio'],['#numeri','I numeri'],['#cosa-facciamo','Cosa facciamo'],['#progetti','Progetti'],['#storia','La storia'],['#contatti','Contatti']],n=el('nav','indice');n.setAttribute('aria-label','Sezioni della pagina');
+const SEZ=[['#inizio','Inizio'],['#numeri','I numeri'],['#cosa-facciamo','Cosa facciamo'],['#progetti','Cantieri'],['#storia','La storia'],['#contatti','Contatti']],n=el('nav','indice');n.setAttribute('aria-label','Sezioni della pagina');
 SEZ.forEach(([q,t])=>{const x=el('button');x.type='button';x.append(el('span','',t));x.onclick=()=>$(q).scrollIntoView();n.append(x)});document.body.append(n);
 const segue=()=>{let k=0;SEZ.forEach(([q],i)=>{if($(q).getBoundingClientRect().top<innerHeight*.5)k=i});[...n.children].forEach((x,i)=>i===k?x.setAttribute('aria-current','true'):x.removeAttribute('aria-current'))};addEventListener('scroll',segue,{passive:true});segue();
 })();
